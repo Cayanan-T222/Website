@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>This is Me</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playpen+Sans:wght@400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="website.css">
+  <script>
+    /* Pick the saved theme (or the device's setting) before the page draws, to avoid a flash */
+    (function () {
+      var theme = null;
+      try { theme = localStorage.getItem("theme"); } catch (e) {}
+      if (!theme) {
+        theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+</head>
+<body>
+
+<!-- ==================== LOGIN + SIGN UP (shown first) ==================== -->
+<div class="auth" id="auth">
+  <section class="panel" id="login">
+    <h1>Login</h1>
+    <form class="enter-form">
+      <input type="text" placeholder="Username" aria-label="Username" required>
+      <div><input type="password" placeholder="Password" aria-label="Password" required><div class="small-link"><a href="#">Forgot password?</a></div></div>
+      <button type="submit">Login</button>
+    </form>
+    <p><a href="#signup">Sign up</a></p>
+    <div class="social"><a href="#" aria-label="Continue with Facebook">f</a><a href="#" aria-label="Continue with Google">G</a></div>
+  </section>
+  <section class="panel" id="signup">
+    <h1>Sign up</h1>
+    <form class="enter-form">
+      <input type="text" placeholder="Username" aria-label="Username" required>
+      <input type="password" placeholder="Set password" aria-label="Set password" required>
+      <button type="submit">Sign up</button>
+    </form>
+    <p><a href="#login">Back to login</a></p>
+  </section>
+</div>
+
+<!-- ==================== THE WEBSITE (hidden until you log in) ==================== -->
+<div id="site" hidden>
+
+<nav class="nav">
+  <a class="brand" href="#home">Medal<br>Portfolio</a>
+  <a href="#home">HOME</a>
+  <a href="#portfolio">GALLERY</a>
+  <a href="#contacts">CONTACTS</a>
+  <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch between light and dark mode">
+    <img class="toggle-img toggle-light" src="images/light-button.png" alt="">
+    <img class="toggle-img toggle-dark" src="images/dark-button.png" alt="">
+  </button>
+</nav>
+
+<!-- HOME -->
+<section class="page" id="home">
+  <img class="decor decor-l home-left-big" src="images/home-left-big.png" alt="">
+  <img class="decor decor-l home-left-small" src="images/home-left-small.png" alt="">
+  <img class="decor decor-r home-right" src="images/home-right.png" alt="">
+  <main>
+    <div class="avatar"><img src="images/Medal_OC1.png" alt="Me"></div>
+    <h1>Hallo :3</h1>
+    <p>Welcome :b , my name is Medal and i currently am a BSEMC-DAT student that is mostly focusing on music, drawing, and photography.
+
+    </p>
+    <div class="card">
+      <h2>What do i do?</h2><p>I mainly perform music live, draw/animate and photograph things in my free time,
+        i also do a ton more things but those are kinda classified as hobbies so imma skip em for now.
+      </p>
+      <h2>My interests</h2><p>I like binging series (mostly anime), go around looking for cool little places, practice and experience
+        different kinds of music and just overall express my emotions through my work whenever i can.
+      </p>
+    </div>
+    <h2 class="section-title">Skills</h2>
+    <div class="skills">
+      <div class="skill" tabindex="0">
+        <span class="skill-label">Hover</span>
+        <img class="skill-img" src="images/Illustration11.png" alt="">
+        <div class="skill-detail"><h3>Drawing</h3><p>Currently i just doodle and animate what i find funny
+          but if theres an event or collab that looks interesting, i try make something for it.
+        </p></div>
+      </div>
+      <div class="skill" tabindex="0">
+        <span class="skill-label">Ova</span>
+        <img class="skill-img" src="images/IMG4.jpg" alt="">
+        <div class="skill-detail"><h3>Photography</h3><p>I'd Usually do it in my free time but wherever i go i just sometimes
+          find myself seeing the most beautiful views i have only ever captured with my eyes.
+        </p></div>
+      </div>
+      <div class="skill" tabindex="0">
+        <span class="skill-label">Me :3</span>
+        <img class="skill-img" src="images/IMG6.jpg" alt="">
+        <div class="skill-detail"><h3>Music</h3><p>Right now i am able to play 7 instruments and ive only ever played live,
+          i havent finished rearranging a song or compose a original piece yet.
+        </p></div>
+      </div>
+    </div>
+  </main>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="page" id="portfolio">
+  <main>
+    <h1>Gallery</h1>
+    <div class="tabs">
+      <input type="radio" name="tab" id="t-photo" checked>
+      <input type="radio" name="tab" id="t-draw">
+      <img class="decor decor-l decor-photo photo-left" src="images/photo-left.png" alt="">
+      <img class="decor decor-r decor-photo photo-right" src="images/photo-right.png" alt="">
+      <img class="decor decor-l decor-draw draw-left" src="images/draw-left.png" alt="">
+      <img class="decor decor-r decor-draw draw-right" src="images/draw-right.png" alt="">
+      <div class="tab-buttons">
+        <label for="t-photo">Photography</label>
+        <label for="t-draw">Drawing</label>
+      </div>
+      <div class="gallery" id="g-photo">
+        <div class="ph wide"><img src="images/IMG3.jpg" alt=""></div>
+        <div class="row">
+          <div class="ph"><img src="images/IMG2.jpg" alt=""></div>
+          <div class="ph"><img src="images/IMG1.jpg" alt=""></div>
+          <div class="ph"><img src="images/IMG5.jpg" alt=""></div>
+        </div>
+      </div>
+      <div class="gallery" id="g-draw">
+        <div class="ph wide"><img src="images/background 3.0.png" alt=""></div>
+        <div class="row">
+          <div class="ph"><img src="images/artfight_2.png" alt=""></div>
+          <div class="ph"><img src="images/Medal_OC.png" alt=""></div>
+          <div class="ph"><img src="images/artfight_1.png" alt=""></div>
+        </div>
+      </div>
+    </div>
+  </main>
+</section>
+
+<!-- CONTACTS -->
+<section class="page" id="contacts">
+  <img class="decor decor-l contact-left" src="images/contact-left.png" alt="">
+  <img class="decor decor-r contact-right" src="images/contact-right.png" alt="">
+  <main>
+    <h1>Contacts</h1>
+    <div class="card"><h2>Options</h2><p>There are only a few ways to contact me since i dont use social media that often 
+1. Word of Mouth, either from on campus or through the people that know me 
+2. Messenger, if you can get a hold of my messenger/facebook yeah that'd be swell
+3. Instagram 
+    </p></div>
+    <a class="social-link" href="https://www.instagram.com/medalboio?lqvp=a2g2bnN1NmsxYjFn/" target="_blank" rel="noopener"><img src="images/instagram.png" alt="Instagram" width="100" height="100"></a>
+    <p>2601106930@student.buksu.edu.ph</p>
+  </main>
+  <footer>Made by<br>Medal/Bobby</footer>
+</section>
+
+</div><!-- end of #site -->
+
+<script>
+  /* Login / Sign up: hide the login screen, show the website */
+  var auth = document.getElementById("auth");
+  var site = document.getElementById("site");
+  var forms = document.querySelectorAll(".enter-form");
+
+  for (var i = 0; i < forms.length; i++) {
+    forms[i].addEventListener("submit", function (e) {
+      e.preventDefault();               /* stay on this page instead of reloading */
+      auth.hidden = true;
+      site.hidden = false;
+      history.replaceState(null, "", "#home");   /* clears #signup / #login from the address bar */
+      window.scrollTo(0, 0);
+    });
+  }
+
+  /* Light / dark mode button */
+  var root = document.documentElement;
+  var toggle = document.getElementById("theme-toggle");
+  toggle.setAttribute("aria-pressed", root.getAttribute("data-theme") === "dark");
+  toggle.addEventListener("click", function () {
+    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    toggle.setAttribute("aria-pressed", next === "dark");
+    try { localStorage.setItem("theme", next); } catch (e) {}
+  });
+</script>
+
+</body>
+</html>
